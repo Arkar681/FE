@@ -1,16 +1,191 @@
-<!doctype html>
-<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><title>ITPEC FE • Pseudocode Lab</title><link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><div class="brand"><div class="mark">P</div><div><b>ITPEC FE Pseudocode Lab</b><small>မြန်မာဘာသာဖြင့် လေ့လာ၊ လေ့ကျင့်၊ စစ်ဆေး</small></div></div><button id="themeBtn" class="ghost">☼ Theme</button></header>
-<div class="layout"><aside class="side"><div class="side-title">LEARNING SPACE</div><button class="nav active" data-page="learn">📘 သင်ခန်းစာများ</button><button class="nav" data-page="lab">⌨ Pseudocode Lab</button><button class="nav" data-page="exam">📝 FE Mock Exam</button><button class="nav" data-page="progress">📊 တိုးတက်မှု</button><div class="side-note"><b>လေ့လာမှုရည်မှန်းချက်</b><p>နားလည်ပြီးမှ အဖြေရွေးပါ။ Output ကို ခန့်မှန်းပြီး Trace လုပ်တတ်ဖို့ အရေးကြီးပါတယ်။</p></div></aside>
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITPEC FE မြန်မာ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#eef4ff;font-family:Arial,sans-serif}
+header{background:#14243b;padding:22px;text-align:center;border-bottom:1px solid #30435e}
+header h1{margin:0;color:#69a9ff}
+header p{color:#aabbd1}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:15px;background:#101c2e}
+button{background:#2563eb;color:white;border:0;padding:11px 17px;border-radius:8px;cursor:pointer;font-size:14px}
+button:hover{background:#4385f5}
+main{max-width:1000px;margin:auto;padding:22px}
+.card{background:#142238;border:1px solid #2c405c;border-radius:13px;padding:19px;margin:13px 0}
+h2{color:#78b5ff}
+p{line-height:1.8;color:#c4d2e5}
+input,textarea{width:100%;padding:12px;background:#091321;color:white;border:1px solid #40536e;border-radius:8px;margin:8px 0}
+textarea{min-height:180px;font-family:monospace}
+.option{display:block;text-align:left;width:100%;margin:8px 0;background:#233650}
+.hidden{display:none}
+footer{text-align:center;padding:25px;color:#8296b1}
+</style>
+</head>
+<body>
+<header>
+<h1>ITPEC FE မြန်မာ 🇲🇲</h1>
+<p>Fundamental Information Technology Engineer လေ့လာရေး Platform</p>
+</header>
+<nav>
+<button onclick="show('home')">ပင်မ</button>
+<button onclick="show('learn')">သင်ခန်းစာ</button>
+<button onclick="show('quiz')">မေးခွန်း</button>
+<button onclick="show('pseudo')">Pseudocode Lab</button>
+<button onclick="show('java')">Java အခြေခံ</button>
+<button onclick="show('progress')">တိုးတက်မှု</button>
+</nav>
 <main>
-<section id="learn" class="page show"><div class="hero"><span class="eyebrow">ITPEC • FE • SUBJECT B FOCUS</span><h1>Pseudocode ကို နားလည်ပြီး<br><em>Algorithm ကို ဖြေရှင်းပါ။</em></h1><p>မြန်မာလို အဆင့်လိုက်ရှင်းပြချက်၊ ဥပမာ၊ လေ့ကျင့်ခန်းတွေနဲ့ FE အတွက် အခြေခံကနေ တည်ဆောက်ပါ။</p><div class="stats"><div><b id="doneCount">0</b><small>ပြီးဆုံးသင်ခန်းစာ</small></div><div><b>12</b><small>အဓိကခေါင်းစဉ်</small></div><div><b>20</b><small>Mock Exam မေးခွန်း</small></div></div></div><div class="section-head"><div><span class="eyebrow">CURRICULUM</span><h2>သင်ခန်းစာလမ်းကြောင်း</h2></div><span class="muted">ခေါင်းစဉ်တစ်ခုကို ရွေးချယ်ပါ</span></div><div id="topicGrid" class="topic-grid"></div><article id="lesson" class="lesson card"><div class="muted">သင်ခန်းစာတစ်ခုကို ရွေးချယ်ပါ။</div></article></section>
-<section id="lab" class="page"><div class="page-title"><span class="eyebrow">INTERACTIVE WORKSPACE</span><h1>Pseudocode Lab</h1><p>အောက်ပါ ပံ့ပိုးထားသော syntax ကို အသုံးပြုပြီး Run လုပ်ကြည့်ပါ။</p></div><div class="lab-grid"><div class="card editor-card"><div class="card-head"><b>Code Editor</b><div><button id="resetCode" class="ghost">Reset</button><button id="runCode" class="primary">▶ Run Code</button></div></div><textarea id="code" spellcheck="false">INPUT N
-SET TOTAL = 0
-FOR I = 1 TO N
-    SET TOTAL = TOTAL + I
-END FOR
-OUTPUT TOTAL</textarea><div class="hint">အသုံးပြုနိုင်သော syntax: INPUT, SET, OUTPUT, IF/ELSE/END IF, FOR/TO/END FOR, WHILE/END WHILE</div></div><div class="card output-card"><div class="card-head"><b>Input / Output</b><span class="pill">Browser interpreter</span></div><label>Input values (comma separated)<input id="inputValues" value="5"></label><div class="output-label">RESULT</div><pre id="output">Run Code ကို နှိပ်ပါ။</pre><div class="output-label">TRACE</div><div id="trace" class="trace">Variable တန်ဖိုးများကို ဒီနေရာမှာ ပြပါမယ်။</div></div></div><div class="card syntax-card"><b>ဥပမာ</b><p><code>FOR I = 1 TO 5</code> သည် I ကို ၁ မှ ၅ အထိ တစ်ကြိမ်စီ တိုးပြီး loop လုပ်သည်။ <code>OUTPUT</code> သည် ရလဒ်ကို ပြသည်။</p></div></section>
-<section id="exam" class="page"><div class="page-title"><span class="eyebrow">PRACTICE MODE</span><h1>FE Mock Exam</h1><p>လေ့ကျင့်ရန်အတွက် ကိုယ်တိုင်ရေးသားထားသော မေးခွန်းများ။ Official past paper မဟုတ်ပါ။</p></div><div class="exam-bar card"><div><b id="qProgress">မေးခွန်း 1 / 20</b><small>မိမိအဖြေကို ရွေးပြီး စစ်ဆေးပါ</small></div><div class="timer" id="timer">100:00</div></div><div id="question" class="card question"></div><div class="exam-actions"><button id="prevQ" class="ghost">← ယခင်</button><button id="checkQ" class="primary">အဖြေစစ်မယ်</button><button id="nextQ" class="ghost">နောက်တစ်ခု →</button></div><div id="feedback" class="feedback"></div></section>
-<section id="progress" class="page"><div class="page-title"><span class="eyebrow">YOUR LEARNING</span><h1>တိုးတက်မှု</h1><p>ဒီ Browser ထဲမှာပဲ သင်ခန်းစာပြီးဆုံးမှုနဲ့ Mock Exam ရလဒ်ကို သိမ်းထားပါတယ်။</p></div><div class="progress-cards"><div class="card"><small>ပြီးဆုံးသင်ခန်းစာ</small><b id="pDone">0 / 12</b></div><div class="card"><small>Mock Exam ဖြေဆိုမှု</small><b id="pScore">မဖြေရသေးပါ</b></div></div><button class="ghost" id="clearProgress">Progress Reset</button></section>
-<footer>ITPEC FE Pseudocode Lab • Learning prototype • Official ITPEC platform မဟုတ်ပါ</footer>
-</main></div><script src="/app.js"></script></body></html>
+<section id="home">
+<div class="card">
+<h2>မင်္ဂလာပါ 👋</h2>
+<p>ITPEC FE စာမေးပွဲအတွက် မြန်မာဘာသာဖြင့် စနစ်တကျ လေ့လာနိုင်ပါပြီ။</p>
+<button onclick="show('learn')">စတင်လေ့လာမယ် →</button>
+</div>
+<div class="card">
+<h2>သင်ယူမှု အခြေအနေ</h2>
+<p id="stats">ဖြေဆိုထားသော မေးခွန်း - 0</p>
+</div>
+</section>
+
+<section id="learn" class="hidden">
+<h2>သင်ခန်းစာများ</h2>
+<div class="card"><h3>၁။ Algorithm နှင့် Programming</h3><p>Algorithm ဆိုသည်မှာ ပြဿနာတစ်ခုကို ဖြေရှင်းရန် အဆင့်လိုက် စီစဉ်ထားသော လုပ်ဆောင်ချက်များဖြစ်သည်။</p><p>Input → Process → Output</p><pre>INPUT A
+INPUT B
+SET TOTAL = A + B
+OUTPUT TOTAL</pre></div>
+<div class="card"><h3>၂။ Data Structure</h3><p>Stack သည် LIFO (နောက်ဆုံးဝင် ပထမထွက်) ဖြစ်သည်။ Queue သည် FIFO (ပထမဝင် ပထမထွက်) ဖြစ်သည်။</p></div>
+<div class="card"><h3>၃။ Network</h3><p>LAN သည် Local Area Network ဖြစ်သည်။ WAN သည် Wide Area Network ဖြစ်သည်။ DNS သည် Domain Name ကို IP Address အဖြစ် ပြောင်းပေးသည်။</p></div>
+<div class="card"><h3>၄။ Computer Hardware</h3><p>CPU သည် ညွှန်ကြားချက်များကို လုပ်ဆောင်သည်။ RAM သည် ယာယီမှတ်ဉာဏ်ဖြစ်ပြီး Power ပိတ်လျှင် ဒေတာပျောက်သည်။</p></div>
+<div class="card"><h3>၅။ Security</h3><p>CIA Triad တွင် Confidentiality, Integrity, Availability ပါဝင်သည်။</p></div>
+<div class="card"><h3>၆။ Database</h3><p>SQL SELECT သည် Database ထဲမှ ဒေတာများကို ရွေးထုတ်ရန် အသုံးပြုသည်။</p><pre>SELECT name FROM Student;</pre></div>
+</section>
+
+<section id="quiz" class="hidden">
+<h2>မေးခွန်းလေ့ကျင့်ရန်</h2>
+<div class="card">
+<p id="question">Stack သည် မည်သည့်စည်းမျဉ်းကို အသုံးပြုသနည်း?</p>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button onclick="nextQuestion()">နောက်မေးခွန်း →</button>
+</div>
+</section>
+
+<section id="pseudo" class="hidden">
+<h2>Pseudocode Lab</h2>
+<div class="card">
+<p>အောက်ပါ Code ကို ပြင်ဆင်ပြီး Run နှိပ်ပါ။</p>
+<textarea id="code">INPUT A
+INPUT B
+SET TOTAL = A + B
+OUTPUT TOTAL</textarea>
+<p>Input တန်ဖိုးများ (comma ဖြင့်)</p>
+<input id="values" value="5,7">
+<button onclick="runCode()">▶ Run</button>
+<h3>Output</h3>
+<pre id="output">ရလဒ်ကို ဒီနေရာတွင် ပြသပါမည်။</pre>
+</div>
+</section>
+
+<section id="java" class="hidden">
+<h2>Java အခြေခံ</h2>
+<div class="card">
+<h3>Hello World</h3>
+<pre>public class Main {
+  public static void main(String[] args) {
+    System.out.println("Hello World");
+  }
+}</pre>
+</div>
+<div class="card">
+<h3>Variable</h3>
+<pre>int age = 20;
+double price = 12.5;
+String name = "Aung";
+boolean passed = true;</pre>
+</div>
+<div class="card">
+<h3>If / Else</h3>
+<pre>if (score >= 40) {
+  System.out.println("Pass");
+} else {
+  System.out.println("Fail");
+}</pre>
+</div>
+<div class="card">
+<h3>For Loop</h3>
+<pre>for (int i = 1; i <= 5; i++) {
+  System.out.println(i);
+}</pre>
+</div>
+</section>
+
+<section id="progress" class="hidden">
+<h2>သင်ယူမှု မှတ်တမ်း</h2>
+<div class="card"><p id="progressText">ဖြေဆိုထားသော မေးခွန်း - 0</p><p id="correctText">မှန်ကန်သော အဖြေ - 0</p></div>
+</section>
+</main>
+<footer>ITPEC FE မြန်မာ • Learning Platform</footer>
+
+<script>
+let count=0,correct=0,index=0;
+const qs=[
+{q:"Stack သည် မည်သည့်စည်းမျဉ်းကို အသုံးပြုသနည်း?",a:["FIFO","LIFO","Random","None"],c:1,e:"Stack သည် Last In First Out ဖြစ်သည်။"},
+{q:"DNS ၏ အဓိကလုပ်ဆောင်ချက်မှာ?",a:["File သိမ်းရန်","Domain ကို IP ပြောင်းရန်","စာပို့ရန်","တွက်ချက်ရန်"],c:1,e:"DNS သည် Domain Name ကို IP Address သို့ ပြောင်းပေးသည်။"},
+{q:"RAM သည် မည်သည့် Memory အမျိုးအစားဖြစ်သနည်း?",a:["Permanent","Volatile","Optical","External"],c:1,e:"RAM သည် Volatile Memory ဖြစ်သည်။"},
+{q:"Binary 1010 သည် Decimal ဘယ်လောက်လဲ?",a:["8","9","10","12"],c:2,e:"1010 = 8 + 2 = 10 ဖြစ်သည်။"},
+{q:"SQL တွင် ဒေတာရှာရန် မည်သည့် Command သုံးသနည်း?",a:["INSERT","DELETE","SELECT","UPDATE"],c:2,e:"SELECT သည် ဒေတာများကို ရွေးထုတ်သည်။"}
+];
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+updateStats();
+}
+function updateStats(){
+document.getElementById("stats").textContent="ဖြေဆိုထားသော မေးခွန်း - "+count+" | မှန်ကန်သော အဖြေ - "+correct;
+document.getElementById("progressText").textContent="ဖြေဆိုထားသော မေးခွန်း - "+count;
+document.getElementById("correctText").textContent="မှန်ကန်သော အဖြေ - "+correct;
+}
+function loadQuestion(){
+let q=qs[index%qs.length];
+document.getElementById("question").textContent=q.q;
+document.getElementById("feedback").textContent="";
+document.getElementById("answers").innerHTML=q.a.map((a,i)=>`<button class="option" onclick="answer(${i})">${"ABCD"[i]}. ${a}</button>`).join("");
+}
+function answer(i){
+let q=qs[index%qs.length];
+count++;
+if(i===q.c){correct++;document.getElementById("feedback").textContent="မှန်ကန်ပါတယ်။ "+q.e;}
+else document.getElementById("feedback").textContent="မမှန်ပါ။ "+q.e;
+document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+updateStats();
+}
+function nextQuestion(){index++;loadQuestion();}
+function runCode(){
+try{
+let lines=document.getElementById("code").value.split("\n").map(x=>x.trim()).filter(Boolean);
+let vals=document.getElementById("values").value.split(",").map(Number),vars={},out=[],n=0;
+for(let line of lines){
+if(line.startsWith("INPUT ")){vars[line.slice(6).trim()]=vals[n++]??0;}
+else if(line.startsWith("SET ")){
+let m=line.match(/^SET\s+(\w+)\s*=\s*(.+)$/);
+if(!m)throw Error("SET ပုံစံမှားနေသည်");
+let expr=m[2].replace(/[A-Za-z_]\w*/g,k=>vars[k]??k);
+if(!/^[\d\s+\-*/().%]+$/.test(expr))throw Error("Expression မမှန်ပါ");
+vars[m[1]]=Function("return "+expr)();
+}
+else if(line.startsWith("OUTPUT ")){
+let expr=line.slice(7).trim();
+out.push(vars[expr]!==undefined?vars[expr]:expr);
+}else throw Error("မသိသော Command: "+line);
+}
+document.getElementById("output").textContent=out.join("\n")||"Output မရှိပါ";
+}catch(e){document.getElementById("output").textContent="Error: "+e.message;}
+}
+loadQuestion();updateStats();
+</script>
+</body>
+</html>
